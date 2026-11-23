@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html class="h-full scrollbar-thin">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUERZHI网页视频管理下载器 - 任务中心</title>
+    <link rel="icon" type="image/png" href="/icon/48.png">
+    <link rel="stylesheet" crossorigin href="/assets/panel-AOj1DKni.css">
+    <link rel="stylesheet" crossorigin href="/content-scripts/task.css">
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: var(--color-base-200, #f8fafc);
+        color: var(--color-base-content, #1e293b);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        html, body {
+          background-color: var(--color-base-300, #0f172a);
+          color: var(--color-base-content, #f8fafc);
+        }
+      }
+      .fv-top-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 24px;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+        background: rgba(128, 128, 128, 0.05);
+        backdrop-filter: blur(8px);
+      }
+      .fv-top-nav .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .fv-top-nav .brand-name {
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+      }
+      .fv-top-nav .badge-mode {
+        font-size: 12px;
+        opacity: 0.7;
+        padding-left: 8px;
+        border-left: 1px solid rgba(128, 128, 128, 0.3);
+      }
+      .fv-top-nav .status-hint {
+        font-size: 12px;
+        opacity: 0.7;
+      }
+      #app {
+        min-height: calc(100vh - 54px);
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+    </style>
+  </head>
+  <body class="h-full scrollbar-thin">
+    <header class="fv-top-nav">
+      <div class="brand">
+        <img src="/icon/48.png" style="width: 24px; height: 24px;" alt="MUERZHI" />
+        <span class="brand-name">MUERZHI</span>
+        <span class="badge-mode">下载与录制工作台 (本地运行)</span>
+      </div>
+      <div class="status-hint">
+        ⚡ 本地模式无需外网连接 · 隐私安全高速
+      </div>
+    </header>
+    <div id="app"></div>
+    <script src="/content-scripts/task.js"></script>
+  </body>
+</html>

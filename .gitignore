@@ -1,0 +1,23 @@
+# Operating System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editor & IDE Directories
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Chrome Unpacked Caches & Metadata
+_metadata/
+*.crx
+*.pem
+
+# Logs & Temp
+*.log
+scratch/
+tmp/
+temp/

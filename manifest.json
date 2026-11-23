@@ -1,0 +1,67 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "icon/128.png",
+         "16": "icon/16.png",
+         "32": "icon/32.png",
+         "48": "icon/48.png",
+         "96": "icon/96.png"
+      },
+      "default_title": "MUERZHI网页视频管理下载器"
+   },
+   "author": "MUERZHI",
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [ {
+      "all_frames": true,
+      "exclude_matches": [ "*://fetchv.net/*" ],
+      "js": [ "content-scripts/bridge.js" ],
+      "matches": [ "\u003Call_urls>" ],
+      "run_at": "document_start"
+   }, {
+      "all_frames": true,
+      "exclude_matches": [ "*://fetchv.net/*" ],
+      "js": [ "content-scripts/hook.js" ],
+      "matches": [ "\u003Call_urls>" ],
+      "run_at": "document_start",
+      "world": "MAIN"
+   }, {
+      "all_frames": false,
+      "js": [ "content-scripts/task.js" ],
+      "matches": [ "*://fetchv.net/*/task*", "*://fetchv.net/task*" ],
+      "run_at": "document_end"
+   } ],
+   "default_locale": "en",
+   "description": "__MSG_manifest_description__",
+   "homepage_url": "https://fetchv.net",
+   "host_permissions": [ "\u003Call_urls>" ],
+   "icons": {
+      "128": "icon/128.png",
+      "16": "icon/16.png",
+      "32": "icon/32.png",
+      "48": "icon/48.png",
+      "96": "icon/96.png"
+   },
+   "incognito": "split",
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjVzax7JFEnOr7PPO408Jn9AjF15E+XSqy1PkZhvGFkDIaKFOkfYsCgTY6BtsF/NgeCz9QBverTQYhQb+ZqBJrJgRTz3dVuWRhRagLLD7OFxrGUDW8wc6ME91DM5/xmoAJ3bll4jF1wrQdoLYCVEyFYpB15i0fOmG8TgiRSqj4cPhBy+VlwDhzNKGl/NPnqCykbKDhZIJy4AKH07tdDrsS56Q7SWU5Yo/WYGPVKnzfd/D7W7gn5cNiOBhb1TC7udUti7ar/6g5dQIQfRT8lg4AcOJHfEqdakBDZmXjyDl6KPCwK40FOPDJo273ZmO6JKqNsW1qPjjorW2adPTLRgHaQIDAQAB",
+   "manifest_version": 3,
+   "minimum_chrome_version": "116",
+   "name": "MUERZHI网页视频管理下载器",
+   "optional_permissions": [ "downloads.open" ],
+   "permissions": [ "tabs", "offscreen", "storage", "unlimitedStorage", "sidePanel", "webNavigation", "webRequest", "declarativeNetRequest", "downloads" ],
+   "short_name": "MUERZHI",
+   "side_panel": {
+      "default_path": "panel.html"
+   },
+   "update_url": "https://edge.microsoft.com/extensionwebstorebase/v1/crx",
+   "version": "4.0.4",
+   "web_accessible_resources": [ {
+      "matches": [ "*://fetchv.net/*" ],
+      "resources": [ "processor.js" ]
+   }, {
+      "matches": [ "*://fetchv.net/*", "*://fetchv.net/*" ],
+      "resources": [ "content-scripts/task.css" ],
+      "use_dynamic_url": true
+   } ]
+}
