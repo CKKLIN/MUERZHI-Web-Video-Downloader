@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · MUERZHI 网页视频管理下载器</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 48px 20px 80px;
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.75; color: #1f2328; background: #fff;
+  }
+  main { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 26px; line-height: 1.35; margin: 0 0 6px; }
+  .meta { color: #6a737d; font-size: 14px; margin-bottom: 32px; }
+  h2 { font-size: 18px; margin: 34px 0 10px; padding-top: 18px; border-top: 1px solid #e6e8eb; }
+  h3 { font-size: 15px; margin: 20px 0 6px; color: #2f363d; }
+  p, li { font-size: 15px; }
+  ul { padding-left: 22px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  th, td { border: 1px solid #e6e8eb; padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; font-weight: 600; }
+  code { background: #f6f8fa; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .en { color: #57606a; border-left: 3px solid #e6e8eb; padding-left: 16px; margin: 16px 0; font-size: 14px; }
+  footer { margin-top: 44px; color: #6a737d; font-size: 13px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0d1117; color: #e6edf3; }
+    .meta, .en, footer { color: #8b949e; }
+    h2 { border-top-color: #21262d; }
+    th { background: #161b22; }
+    th, td { border-color: #30363d; }
+    code { background: #161b22; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>MUERZHI 网页视频管理下载器 · 隐私政策</h1>
+<div class="meta">生效日期：2026 年 11 月 25 日 · 适用版本：4.0.4 及以后</div>
+
+<p>本扩展是一款在用户本机运行的网页媒体检测与保存工具。本政策说明扩展会接触哪些数据、如何使用、存放在哪里，以及用户如何清除这些数据。</p>
+
+<h2>1. 扩展接触的数据</h2>
+<table>
+  <tr><th>数据</th><th>具体内容</th><th>为什么需要</th></tr>
+  <tr>
+    <td>当前标签页信息</td>
+    <td>标签页标题、URL、标签页 ID</td>
+    <td>用网页标题给保存的文件命名；在侧边栏按标签页分组展示已检测的媒体</td>
+  </tr>
+  <tr>
+    <td>媒体资源信息</td>
+    <td>网页自身正在请求的音视频地址、类型（m3u8/mpd/mp4 等）、文件大小、分片地址</td>
+    <td>判断哪些请求属于音视频，在列表中展示，并按用户选择下载与合并</td>
+  </tr>
+  <tr>
+    <td>扩展设置</td>
+    <td>最小文件大小、排除的站点、并发数、保存子目录、界面主题等</td>
+    <td>记住用户的使用偏好</td>
+  </tr>
+  <tr>
+    <td>下载历史</td>
+    <td>已保存文件的名称、来源页面、时间</td>
+    <td>在扩展内提供历史记录查看与重新打开所在文件夹</td>
+  </tr>
+</table>
+
+<p>为识别媒体，扩展还会监听当前页面自身发出的网络请求<strong>元数据</strong>（请求地址、资源类型、文件大小、响应头中的 Content-Type / Content-Length / Content-Range）。这类数据只用于判断该请求是否为音视频文件、估算大小与分片数量，<strong>不会记录请求或响应的正文</strong>，也不会记录你在其他页面上的访问行为。</p>
+
+<p>扩展<strong>不会</strong>读取或存储：网页正文内容、表单输入、Cookie 内容、账号凭据、剪贴板、键盘记录、你的完整浏览历史列表（仅取当前标签页的 URL 与标题），也不会读取文件内容本身——它只处理你主动选择保存的媒体文件。</p>
+
+<h2>2. 数据存放在哪里</h2>
+<p>上述数据全部保存在<strong>用户本机</strong>的浏览器扩展存储区（<code>chrome.storage.local</code>，大文件分片缓存使用 <code>unlimitedStorage</code>）。媒体文件写入用户自己选择的本地下载目录。</p>
+<p><strong>扩展不会把上述任何数据上传、同步或回传到我们或第三方服务器。</strong></p>
+
+<h2>3. 外部网络请求</h2>
+<p>为保持功能配置最新，扩展会定期（每 7 天最多一次）以 GET 方式获取一份公开配置文件：</p>
+<ul>
+  <li><code>https://github.com/CKKLIN/extension-config/v4.json</code></li>
+</ul>
+<p>该请求只下载配置内容（例如不参与检测的站点名单、兼容文件类型），<strong>不携带</strong>标签页内容、URL、下载记录或任何用户标识。请求失败时扩展功能不受影响。除此之外，扩展不向任何服务器发起请求；下载媒体时的网络请求直接指向该媒体所在的原始站点。</p>
+
+<h2>4. 数据共享与出售</h2>
+<p>我们<strong>不出售、不出租、不与任何第三方共享</strong>用户数据。不存在广告 SDK、分析 SDK 或用户画像用途。</p>
+
+<h2>5. 保留期与用户控制</h2>
+<ul>
+  <li>设置与下载历史保留在本机，直到用户清除或卸载扩展。</li>
+  <li>在扩展内修改/删除历史记录，或在浏览器中清除扩展数据，即可立即移除对应内容。</li>
+  <li>卸载扩展会一并删除其存储的全部数据；已下载的媒体文件由用户自行管理。</li>
+</ul>
+
+<h2>6. 权限与用途对应</h2>
+<ul>
+  <li><strong>读取所有网站（&lt;all_urls&gt;）</strong>：用户可能在任意网站上遇到需要保存的媒体，检测需覆盖所有站点。</li>
+  <li><strong>webRequest</strong>：只读查看响应头（Content-Type、Content-Length、Content-Range），用于识别媒体与估算大小，不读取请求或响应正文。</li>
+  <li><strong>declarativeNetRequest</strong>：为当前标签页的媒体分片请求临时设置 Referer/Origin 等请求头，使本就在页面中播放的媒体能被读取；规则仅在会话内有效，下载结束即删除。</li>
+  <li><strong>tabs / sidePanel</strong>：读取当前标签页标题用于命名，在侧边栏展示检测结果。</li>
+  <li><strong>downloads</strong>：把合并完成的文件保存到本地，并提供打开所在文件夹。</li>
+  <li><strong>storage / unlimitedStorage</strong>：保存设置、历史记录与下载过程中的分片缓存。</li>
+  <li><strong>offscreen</strong>：Manifest V3 后台服务线程不支持 DOM 与 Blob URL，需要离屏文档完成媒体解析。</li>
+  <li><strong>webNavigation</strong>：页面跳转或刷新时清理已过期的检测结果。</li>
+</ul>
+
+<h2>7. 未成年人</h2>
+<p>本扩展面向一般用户，不专门针对 13 岁以下儿童设计，也不会有意收集儿童的个人信息。</p>
+
+<h2>8. 政策变更</h2>
+<p>若数据处理方式发生实质变化，我们会在本页面更新内容并修改顶部生效日期；重大变更会同时在扩展更新说明中提示。</p>
+
+<h2>9. 联系方式</h2>
+<p>如对本政策有疑问，请通过以下方式联系：<br>
+邮箱：<code>2176981439@qq.com</code><br>
+项目主页：<code>https://github.com/CKKLIN</code></p>
+
+<div class="en">
+  <p><strong>English summary.</strong> This extension runs entirely on the user's device. It reads the current tab's title and URL, the media URLs the page itself requests, the user's extension settings, and the local download history — solely to detect media, name saved files, show results in the side panel, and keep a local history. All of this is stored in the browser's local extension storage on the user's computer and is never uploaded, synced, sold or shared with third parties. The only outbound request is a GET for a public configuration file at <code>https://github.com/CKKLIN/extension-config/v4.json</code>, cached for up to seven days, which contains no user data. Uninstalling the extension deletes all stored data. Contact: the support email above.</p>
+</div>
+
+<footer>本页面可直接作为 Microsoft Edge 加载项商店要求的 Privacy Policy URL 使用，需部署到可公开访问的地址（如你自己的站点或 GitHub Pages）。</footer>
+
+</main>
+</body>
+</html>

@@ -10,7 +10,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Manifest-V3-brightgreen.svg" alt="Manifest V3" />
-  <img src="https://img.shields.io/badge/Version-4.0.4-blue.svg" alt="Version 4.0.4" />
+  <img src="https://img.shields.io/badge/Version-4.0.5-blue.svg" alt="Version 4.0.5" />
   <img src="https://img.shields.io/badge/Platform-Chrome%20%7C%20Edge%20%7C%20Chromium-orange.svg" alt="Platforms" />
   <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" />
 </p>
